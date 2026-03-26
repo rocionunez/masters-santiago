@@ -3,6 +3,7 @@ import HomeView from '../Views/Home.vue'
 import Equipos from '../Views/Equipos.vue'
 import Detalle from '../Views/Detalle.vue'
 import Brackets from '../Views/Brackets.vue'
+import Partidos from '@/Views/Partidos.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -26,6 +27,12 @@ const router = createRouter({
       path: '/brackets',
       name: 'brackets',
       component: Brackets,
+      props: true
+    },
+    {
+      path: '/partidos',
+      name: 'partidos',
+      component: Partidos,
       props: true
     }
   ],

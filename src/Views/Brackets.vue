@@ -1,6 +1,7 @@
 <template>
     <div class="container">
         <h1 class="text-center my-5">Etapas del torneo</h1>
+        <button class="btn btn-outline-primary mb-5" @click="$router.push('/')"> < Inicio </button>
         <div class="accordion mb-5" id="accordionExample">
             <div class="accordion-item">
                 <h2 class="accordion-header">
@@ -33,12 +34,11 @@
                         Se definen los partidos vía sorteo. Durante el primer partido, no se permiten enfrentamientos pertenecientes a la misma región.
                     </p>
                     <p class="fs-5">
-                        Los equipos que acumulen 2 victorias clasifican a eliminatorias. 
+                        Los equipos que acumulen 2 victorias <strong>clasifican a eliminatorias</strong>. 
                     </p>
                     <p class="fs-5">
-                        Los equipos que acumulen 2 derrotas son eliminados.
+                        Los equipos que acumulen 2 derrotas son <strong>eliminados.</strong>
                     </p>
-                    <span class="badge text-bg-warning rounded-pill mx-2">Datos actualizados día 5 de marzo</span>
                     <p class="fs-5">Los equipos que participan de la etapa suiza son:</p>
                     <table class="table">
                         <thead>
@@ -53,7 +53,7 @@
                             :key = "id">
                             <td>{{ equipo.name }}</td>
                             <td>{{ equipo.vct }}</td>
-                            <td><span class="badge text-bg-success rounded-pill p-2" v-if="equipo.status">Activo en el torneo</span> 
+                            <td><span class="badge text-bg-success rounded-pill p-2" v-if="equipo.status">Clasica a eliminatorias</span> 
                                 <span class="badge text-bg-danger text-uppercase rounded-pill p-2" v-if="!equipo.status">eliminado</span>
                             </td>
 
@@ -80,6 +80,13 @@
                                 </li>
                             </ul>
                             Las partidas serán definidas a través de un sorteo una vez se conozcan todos los equipos clasificados a playoffs.
+                            <p>
+                                Para acceder a los resultados de este torneo hacer click 
+                                <a href="/partidos/">
+                                    aquí.
+                                </a>
+                                
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -99,9 +106,7 @@ const props = defineProps({
 })
 // equipos.value devuelve un array con los datos
 const equiposFiltradosSwiss = equipos.value.filter(team => team.seed >= 2)
-console.log(equiposFiltradosSwiss);
 const equiposFiltradosPlayoffs = equipos.value.filter(team => team.seed == 1)
-console.log(equiposFiltradosPlayoffs)
 </script>
 <style scoped>
 .logo {

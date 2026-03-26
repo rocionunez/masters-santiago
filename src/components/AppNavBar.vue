@@ -6,9 +6,10 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <div class="navbar-nav ms-auto">
-                    <router-link to="/" class="nav-link active">Home</router-link>
+                    <router-link to="/" class="nav-link active">Inicio</router-link>
                     <router-link to="/equipos" class="nav-link">Equipos</router-link>
                     <router-link to="/brackets" class="nav-link">Brackets</router-link>
+                    <router-link to="/Partidos" class="nav-link">Partidos</router-link>
                 </div>
             
             </div>
